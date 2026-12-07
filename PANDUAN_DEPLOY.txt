@@ -1,0 +1,27 @@
+SAKURA NIHONGO - PAKET SIAP DEPLOY
+
+ISI PAKET
+- sakura_nihongo_lengkap.py : aplikasi Django satu file, sudah responsif untuk HP.
+- requirements.txt          : dependensi Django dan Gunicorn.
+- render.yaml               : konfigurasi awal untuk deploy di Render dengan persistent disk.
+
+FITUR LATIHAN
+Aplikasi sudah memiliki latihan pilihan ganda bertimer dan penilaian otomatis.
+Seed data akan menambahkan latihan berikut saat pertama dijalankan:
+1. Latihan Dasar Nihongo
+2. Latihan Hiragana dan Katakana
+3. Latihan Kosakata dan Angka
+4. Latihan Perkenalan dan Tata Bahasa
+
+CARA MEMBUAT BISA DIAKSES DARI HP TANPA MENYALAKAN KOMPUTER
+1. Buat akun di layanan hosting yang mendukung deploy dari GitHub, misalnya Render.
+2. Buat repository GitHub baru dan unggah seluruh isi folder paket ini.
+3. Di Render pilih New > Blueprint, hubungkan repository tadi, lalu deploy.
+4. Tunggu proses deploy selesai. Hosting akan memberikan alamat HTTPS publik.
+5. Buka alamat tersebut dari browser HP. Bisa pilih Add to Home Screen agar seperti ikon aplikasi.
+
+CATATAN PENTING
+- File render.yaml menggunakan paket hosting berbayar (Starter) dan persistent disk agar database SQLite tidak hilang saat restart/redeploy. Harga dan ketersediaan paket mengikuti layanan hosting.
+- Deploy belum dilakukan karena memerlukan akun hosting dan persetujuan/login dari pemilik akun.
+- Setelah deploy, ubah password admin contoh (admin / admin12345) melalui pengelolaan akun atau sebelum aplikasi dibuka ke publik.
+- Simpan backup database secara berkala.

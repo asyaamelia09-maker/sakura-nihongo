@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sakura-nihongo
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn sakura_nihongo_lengkap:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: SAKURA_DB_PATH
+        value: /var/data/sakura_nihongo.sqlite3
+    disk:
+      name: sakura-data
+      mountPath: /var/data
+      sizeGB: 1
